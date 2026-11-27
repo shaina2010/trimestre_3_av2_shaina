@@ -25,8 +25,7 @@ programa {
 
 
    funcao adicionar_produto()	{
-    				caso 1:
-					limpa()
+    limpa()
 					escreva("--- CATÁLOGO DE PRODUTOS ---\n")
 					escreva("1. Camisa Esportiva (Estoque: ", estoque_prod1, ") - R$ ", preco_prod1, "\n")
 					escreva("2. Boné Casual      (Estoque: ", estoque_prod2, ") - R$ ", preco_prod2, "\n")
@@ -73,11 +72,10 @@ programa {
 					
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
-					pare
    }
+
    funcao ver_carrinho(){
-    	caso 2:
-					limpa()
+    limpa()
 					escreva("--- MEU CARRINHO DE COMPRAS ---\n")
 					se (qtd_carrinho_prod1 == 0 e qtd_carrinho_prod2 == 0 e qtd_carrinho_prod3 == 0)
 					{
@@ -98,11 +96,10 @@ programa {
 					
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
-					pare
+
    }
 	 funcao inicio()	{
-    funcao adicionar_produto()
-		funcao ver_carrinho()
+		
 		// 1. LAÇO PRINCIPAL DO SISTEMA
 		enquanto (opcao_menu_principal != 0)
 		{
@@ -124,12 +121,16 @@ programa {
 				// ====================================================
 				// C - CREATE (Adicionar Itens ao Carrinho)
 				// ====================================================
-
+				caso 1:
+					 adicionar_produto()
+					pare
 
 				// ====================================================
 				// R - READ (Visualizar o Carrinho)
 				// ====================================================
-			
+				caso 2:
+					ver_carrinho()
+					pare
 
 				// ====================================================
 				// U - UPDATE (Atualizar Quantidade no Carrinho)
