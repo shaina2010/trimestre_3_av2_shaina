@@ -138,8 +138,7 @@ programa {
 							escreva("\nQuantidade inválida ou acima do estoque disponível!\n")
 						}
 					}
-					senao se (opcao_crud == 3)
-					{
+					senao se (opcao_crud == 3){
 						estoque_prod3 = estoque_prod3 + qtd_carrinho_prod3
 						escreva("Digite a NOVA quantidade total para este item: ")
 						leia(quantidade_temp)
@@ -193,7 +192,7 @@ programa {
 					leia(tecla_pausa)
     }
     funcao exibir_menu_principal(){
-        escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
+      escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
 			escreva("----------------------------------------\n")
 			escreva("MENU PRINCIPAL\n")
 			escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
@@ -211,94 +210,8 @@ programa {
 			escreva("\nEscolha a forma de pagamento: ")
       leia(opcao_pagamento)
     }
-  
-	 funcao inicio()	{
-		
-		// 1. LAÇO PRINCIPAL DO SISTEMA
-		enquanto (opcao_menu_principal != 0)
-		{
-			// Limpa a tela a cada iteração para manter o menu organizado
-			limpa()
-
-			
-
-			escolha (opcao_menu_principal) {
-				// ====================================================
-				// C - CREATE (Adicionar Itens ao Carrinho)
-				// ====================================================
-				caso 1:
-					 adicionar_produto()
-					pare
-
-				// ====================================================
-				// R - READ (Visualizar o Carrinho)
-				// ====================================================
-				caso 2:
-					ver_carrinho()
-					pare
-
-				// ====================================================
-				// U - UPDATE (Atualizar Quantidade no Carrinho)
-				// ====================================================
-				caso 3:
-					alterar_quantidade()
-					pare
-
-				// ====================================================
-				// D - DELETE (Remover Item do Carrinho)
-				// ====================================================
-				caso 4:
-					remover_item() 
-					pare
-
-				caso 0:
-					limpa()
-					escreva("\nEncerrando seleção de itens e indo para o pagamento...\n")
-					pare
-
-				caso contrario:
-					limpa()
-					escreva("Opção inválida! Escolha uma das opções do menu.\n")
-					escreva("\nPressione ENTER para continuar...")
-					leia(tecla_pausa)
-					pare
-			}
-		}
-
-		// CALCULAR VALOR TOTAL DO CARRINHO
-		valor_total_bruto = (qtd_carrinho_prod1 * preco_prod1) + 
-                            (qtd_carrinho_prod2 * preco_prod2) + 
-                            (qtd_carrinho_prod3 * preco_prod3)
-
-		// 2. ETAPA DE PAGAMENTO
-		limpa()
-		se (valor_total_bruto > 0)
-		{
-			exibir_menu_pagamento()
-		
-
-			escolha (opcao_pagamento)
-			{
-				caso 1:
-					valor_desconto = valor_total_bruto * 0.10
-					valor_final = valor_total_bruto - valor_desconto
-					pare
-					
-				caso 2:
-					valor_desconto = 0.0
-					valor_final = valor_total_bruto
-					pare
-					
-				caso contrario:
-					escreva("\nOpção inválida! Processando valor normal.\n")
-					valor_desconto = 0.0
-					valor_final = valor_total_bruto
-					pare
-			}
-
-			// 3. NOTA FISCAL DETALHADA
-			limpa()
-			escreva("========================================\n")
+    funcao exibir_nota_fiscal() {
+      escreva("========================================\n")
 			escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
 			escreva("========================================\n")
 			escreva("Itens comprados:\n")
@@ -312,6 +225,10 @@ programa {
 			se (qtd_carrinho_prod3 > 0) {
 				escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
 			}
+      senao
+      {
+        escreva("Carrinho vazio. Compra cancelada.\n")
+      }
 
 			escreva("----------------------------------------\n")
 			escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
@@ -320,9 +237,96 @@ programa {
 			escreva("========================================\n")
 			escreva("Obrigado por comprar conosco!\n")
 		}
-		senao
-		{
-			escreva("Carrinho vazio. Compra cancelada.\n")
-		}
+    
+  
+	  funcao inicio()	{
+		
+      // 1. LAÇO PRINCIPAL DO SISTEMA
+      enquanto (opcao_menu_principal != 0)
+      {
+        // Limpa a tela a cada iteração para manter o menu organizado
+        limpa()
+        exibir_menu_principal()
+        
+
+        escolha (opcao_menu_principal) {
+          // ====================================================
+          // C - CREATE (Adicionar Itens ao Carrinho)
+          // ====================================================
+          caso 1:
+            adicionar_produto()
+            pare
+
+          // ====================================================
+          // R - READ (Visualizar o Carrinho)
+          // ====================================================
+          caso 2:
+            ver_carrinho()
+            pare
+
+          // ====================================================
+          // U - UPDATE (Atualizar Quantidade no Carrinho)
+          // ====================================================
+          caso 3:
+            alterar_quantidade()
+            pare
+
+          // ====================================================
+          // D - DELETE (Remover Item do Carrinho)
+          // ====================================================
+          caso 4:
+            remover_item() 
+            pare
+
+          caso 0:
+            limpa()
+            escreva("\nEncerrando seleção de itens e indo para o pagamento...\n")
+            pare
+
+          caso contrario:
+            limpa()
+            escreva("Opção inválida! Escolha uma das opções do menu.\n")
+            escreva("\nPressione ENTER para continuar...")
+            leia(tecla_pausa)
+            pare
+        }
+      }
+
+      // CALCULAR VALOR TOTAL DO CARRINHO
+      valor_total_bruto = (qtd_carrinho_prod1 * preco_prod1) + 
+                              (qtd_carrinho_prod2 * preco_prod2) + 
+                              (qtd_carrinho_prod3 * preco_prod3)
+
+      // 2. ETAPA DE PAGAMENTO
+      limpa()
+      se (valor_total_bruto > 0)
+      {
+        exibir_menu_pagamento()
+      
+
+        escolha (opcao_pagamento)
+        {
+          caso 1:
+            valor_desconto = valor_total_bruto * 0.10
+            valor_final = valor_total_bruto - valor_desconto
+            pare
+            
+          caso 2:
+            valor_desconto = 0.0
+            valor_final = valor_total_bruto
+            pare
+            
+          caso contrario:
+            escreva("\nOpção inválida! Processando valor normal.\n")
+            valor_desconto = 0.0
+            valor_final = valor_total_bruto
+            pare
+        }
+
+        // 3. NOTA FISCAL DETALHADA
+        limpa()
+        exibir_nota_fiscal()
+      
 	}
+}
 }
