@@ -192,6 +192,16 @@ programa {
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
     }
+    funcao exibir_menu_principal(){
+        
+    }
+    funcao exibir_menu_pagamento(){
+      escreva("--- FORMA DE PAGAMENTO ---")
+			escreva("\n1. Pagamento via PIX (10% de desconto)")
+			escreva("\n2. Cartão de Crédito (Valor normal)")
+			escreva("\nEscolha a forma de pagamento: ")
+      leia(opcao_pagamento)
+    }
   
 	 funcao inicio()	{
 		
@@ -264,11 +274,8 @@ programa {
 		limpa()
 		se (valor_total_bruto > 0)
 		{
-			escreva("--- FORMA DE PAGAMENTO ---")
-			escreva("\n1. Pagamento via PIX (10% de desconto)")
-			escreva("\n2. Cartão de Crédito (Valor normal)")
-			escreva("\nEscolha a forma de pagamento: ")
-			leia(opcao_pagamento)
+			exibir_menu_pagamento()
+		
 
 			escolha (opcao_pagamento)
 			{
