@@ -211,6 +211,16 @@ programa {
       leia(opcao_pagamento)
     }
     funcao exibir_nota_fiscal() {
+      
+
+			escreva("----------------------------------------\n")
+			escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
+			escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
+			escreva("Valor final a pagar: R$ ", valor_final, "\n")
+			escreva("========================================\n")
+			escreva("Obrigado por comprar conosco!\n")
+		}
+    funcao  listar_itens_comprados(){
       escreva("========================================\n")
 			escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
 			escreva("========================================\n")
@@ -230,14 +240,7 @@ programa {
         escreva("Carrinho vazio. Compra cancelada.\n")
       }
 
-			escreva("----------------------------------------\n")
-			escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
-			escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
-			escreva("Valor final a pagar: R$ ", valor_final, "\n")
-			escreva("========================================\n")
-			escreva("Obrigado por comprar conosco!\n")
-		}
-    
+    }
   
 	  funcao inicio()	{
 		
@@ -325,6 +328,7 @@ programa {
 
         // 3. NOTA FISCAL DETALHADA
         limpa()
+        listar_itens_comprados()
         exibir_nota_fiscal()
       
 	}
